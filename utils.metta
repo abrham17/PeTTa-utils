@@ -754,3 +754,188 @@
 ;;   - The result of the bitwise right shift operation.
 (: >> (-> Number Number Number))
 (= (>> $num $shift) (floor-math (/ $num (pow-math 2 $shift))))
+
+
+!(~= 1 2) 
+!(~= 1 1)
+
+!(~= Something Nothing) 
+!(~= Something Something) 
+!(~= Something something) 
+
+;; Tests for the function 'concatTuple'
+!(concatTuple () (3 4))
+!(concatTuple (1 2) (3 4)) 
+!(concatTuple (1 2) ())
+!(concatTuple () ()) 
+;; Tests for the function 'Not'
+!(Not (Not (Not A)))
+!(Not (Not A)) 
+
+;; Tests for the function 'isMember'
+!(isMember 1 ()) 
+!(isMember 2 (2 3 4 5)) 
+!(isMember 3 (1 2 4 5)) 
+
+
+!(setDifference (AND a b (NOT a) c (OR a b)) (a b (NOT a) (OR a b)) )
+!(setDifference (AND a b (NOT a) c (OR a b)) (a c (NOT c) (NOT a)) )
+!(setDifference (AND a b (NOT a) c (OR a b)) (a) )  
+!(setDifference (AND a b (NOT a) c (OR a b v) v) (b (NOT a) v) ) 
+
+;; Tests for findAndReplace function
+
+!(findAndReplace A Z (B C A (A B C) F G A)) 
+!(findAndReplace (A B C) Z (B C A (A B C) F G A)) 
+!(findAndReplace G 1 (B C A (A B C) F G A)) 
+!(findAndReplace Z 1 (B C A (A B C) F G A)) 
+!(findAndReplace A Z (A C A (A B C) A G A)) 
+!(findAndReplace F (A B C) (B C A (A B C) F G A))
+
+;; Tests for until function
+
+;; These are functions used for testing helper functions.
+
+;; It returns True only if the input is zero.
+
+;; Test for dummy function of until
+!(isZero 1) 
+!(isZero 0)
+
+!(greaterThanTen 8)
+!(greaterThanTen 0)
+!(greaterThanTen 11)
+
+!(isUnit (foo bar bae))
+!(isUnit ())
+
+!(isSingleAtom (foo bar bae)) 
+!(isSingleAtom (foo))
+!(isSingleAtom ()) 
+
+!(decrement 1)
+!(decrement -1)
+!(decrement 100000)
+
+!(increment 1)
+!(increment -1)
+!(increment 100000)
+
+;; Test for actual until function
+
+!(until isZero decrement 10)
+!(until greaterThanTen increment 0)
+!(until isUnit cdr-atom (foo bar bae))
+!(until isSingleAtom cdr-atom (foo bar bae))
+
+;; Test for map function
+
+!(map increment (1 2 3 4))
+!(map decrement (1 2 3 4))
+!(map transformToUnit (A B C (A C D) E)) 
+!(map isUnit (A B C (A C D) E))
+!(map isUnit (map transformToUnit (A B C (A C D) E)))
+!(map isZero (map decrement (1 2 3 4)))
+!(map isZero (1 2 3 4))
+!(map isZero (0 1 2 3 4))
+!(map isSingleAtom (A B C (A C D) E))
+!(map greaterThanTen (1 10 2 23 32 7 8 43 0 2))
+!(map greaterThanTen (1 10 2 23 32 7 8 43 0))
+
+;; Test count atom function
+!(count expr (bop expr expr bop bop expr x y a expr u expr z a)) 
+!(count bop (bop expr expr bop bop expr x y a expr u expr z a)) 
+!(count x (bop expr expr bop bop expr x y a expr u expr z a)) 
+!(count u (bop expr expr bop bop expr x y a expr u expr z a)) 
+!(count f (bop expr expr bop bop expr x y a expr u expr z a)) 
+!(count z (bop expr expr bop bop expr x y a expr u expr z a)) 
+!(count expr ()) 
+!(count expr (expr)) 
+!(count expr (bop))
+
+;; Test sum function
+!(sum (1 2 3 4 5 6 7 8 9 10)) 
+!(sum (1 1 1 1)) 
+!(sum (1)) 
+
+;; Test curry function
+!(((curry +) 1) 2) 
+!(((curry -) 5) 4) 
+
+;; Test filter function
+!(collapse (filter isUnit (9 10 () 5 4 ()))) 
+!(collapse (filter isSingleAtom (9 10 (Hello) 5 4 (Nop) ()))) 
+!(collapse (filter isZero (9 10 0 5 4 0))) 
+!(collapse (filter greaterThanTen (9 10 12 5 4 28))) 
+
+;; Test wrapper function for filter function
+!(wrapper isZero 0) 
+!(wrapper isZero 1) 
+!(wrapper isUnit 1)
+!(wrapper isUnit ()) 
+
+;; Test foldr function
+!(foldr + 0 (1 2 3))
+!(foldr + 0 (1 2 3)) 
+
+;; Test swap function
+!(swap (0 1 2 3 4 5 6) 2 5) 
+!(swap (0 1) 0 1) 
+
+;; Test getSmallestChildIndex function
+!(getSmallestChildIndex (5 10 12) 1 2) 
+!(getSmallestChildIndex (5 10 12) 2 3)
+!(getSmallestChildIndex (5 10 12) 3 4) 
+!(getSmallestChildIndex (2 19 7 25 6 33 2 15 27 3 41) 9 10) 
+
+;; Test minHeap function
+!(minHeap (5 3 8 1 2) 0) 
+!(minHeap (5 3 8 1 2) 1) 
+!(minHeap (5 3 8 1 2) 4) 
+
+;; Test heapifyItems function
+!(heapifyItems (8 2 10 5 1 7 3) 2) 
+!(heapifyItems (12 15 7 3 10 8 5) 1) 
+!(heapifyItems (20 13 4 11 6 9 1) 0) 
+
+;; Test heapify function
+!(heapify (14 3 11 7 9 2 5)) 
+!(heapify (25 17 8 19 4 10 6)) 
+!(heapify (30 18 9 21 12 5 7)) 
+
+;; Test parent function
+!(parent 7)
+!(parent 8) 
+
+;; Test isNodeLargerThanParent function
+!(isNodeLargerThanParent ((5 3 8 1 2) 0)) 
+!(isNodeLargerThanParent ((5 3 8 1 2) 1)) 
+!(isNodeLargerThanParent ((5 3 8 1 2) 2)) 
+!(isNodeLargerThanParent ((5 3 8 1 2) 4)) 
+
+;; Test swapWithParent function
+!(swapWithParent ((5 3 8 1 2) 1)) 
+!(swapWithParent ((5 3 8 1 2) 2)) 
+!(swapWithParent ((5 3 8 1 2) 4)) 
+
+; Test heapPush function
+!(heapPush (2 3 5 7 9 11 14) 1) 
+!(heapPush (2 3 5 7 9 11 14) 5) 
+
+;Test heapPop function
+!(heapPop (2 3 5 7 9 11 14)) 
+!(heapPop (3 10 7 15 12 8 5)) 
+
+;Test sort function
+!(sort (1 2 3 0 10) dec) 
+!(sort (1 2 3 0 10) ())
+
+; Test left shift function
+!(<< 2 4) 
+!(<< 8 9) 
+!(<< -10 4) 
+
+; Test right shift function
+!(>> 64 4) 
+!(>> -32 5) 
+!(>> 255 2) 
